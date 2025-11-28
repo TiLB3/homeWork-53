@@ -1,16 +1,29 @@
-import type {FormEventHandler} from "react";
+import {type FormEvent, useState} from "react";
 
 interface Props {
-  onSubmitForm: FormEventHandler;
+  onSubmitForm: (taskInfo: string) => void;
 }
 
 const AddTaskFrom: React.FC<Props> = ({onSubmitForm}) => {
+  const [taskName, setTaskName] = useState<string>("");
+
+  const addTaskOnSubmitForm = (e: FormEvent) => {
+    e.preventDefault();
+    onSubmitForm(taskName);
+    setTaskName("");
+  }
+
   return (
-    <form action="#" onSubmit={onSubmitForm}>
+    <form
+      action="#"
+      onSubmit={addTaskOnSubmitForm}
+    >
       <div className="form-inner">
         <input
+          value={taskName}
           type="text"
           className="field"
+          onChange={(e) => setTaskName(e.target.value)}
         />
         <button
           className="form-btn"

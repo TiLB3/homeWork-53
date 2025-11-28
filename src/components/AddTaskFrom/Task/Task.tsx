@@ -1,11 +1,11 @@
 import type {MouseEventHandler} from "react";
 
 interface Props extends React.PropsWithChildren {
-  taskDescription:string;
+  taskDescription: string;
   onRemoveTask: MouseEventHandler;
 }
 
-const Task:React.FC<Props> = ({taskDescription, onRemoveTask}) => {
+const Task: React.FC<Props> = ({taskDescription, onRemoveTask}) => {
   return (
     <div className="task">
       <span>{taskDescription}</span>

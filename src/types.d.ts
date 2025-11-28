@@ -1,4 +1,4 @@
 export interface TaskType {
-  id: string;
+  id: number;
   taskDescription: string;
 }
